@@ -103,18 +103,12 @@
   #app-porra .sNom .sImg .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 36px; font-weight: 700; }
   #app-porra .sNom .sName { padding: 10px 10px 2px; font-weight: 600; font-size: 15px; line-height: 1.25; min-height: 2.5em; }
   #app-porra .sNom .sVotes { padding: 0 10px 12px; color: var(--muted); font-size: 13px; }
-  #app-porra .sNom.lose { opacity: .28; transform: scale(.94); }
-  #app-porra .sNom.win { border-color: var(--gold); transform: scale(1.06); box-shadow: 0 0 40px rgba(232,182,76,.45); }
+  #app-porra .sNom.lose { opacity: .28; transform: scale(.94); animation: dim .5s ease; }
+  #app-porra .sNom.win { border-color: var(--gold); transform: scale(1.06); box-shadow: 0 0 40px rgba(232,182,76,.45); animation: pop .6s ease; }
+  @keyframes dim { from { opacity: 1; transform: none; } }
+  @keyframes pop { from { transform: none; box-shadow: none; border-color: var(--line); } }
+  #app-porra .slide.static { animation: none; }
   #app-porra .sNom.win::after { content: "🏆"; position: absolute; top: 8px; right: 10px; font-size: 30px; filter: drop-shadow(0 2px 6px #000); }
-  #app-porra .sFoot { margin-top: 30px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  #app-porra .pill { background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-size: 16px; }
-  #app-porra .pill b { color: var(--gold); }
-  #app-porra .pill.ok { border-color: var(--ok); }
-  #app-porra .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
-  #app-porra .stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 20px; text-align: left; }
-  #app-porra .stat .k { color: var(--gold); font-size: 13px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
-  #app-porra .stat .v { font-size: 24px; font-weight: 700; margin: 8px 0 6px; }
-  #app-porra .stat .d { color: var(--muted); font-size: 15px; }
   #app-porra .rankList { max-width: 560px; margin: 30px auto 0; text-align: left; }
   #app-porra .rankList div { display: flex; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 20px; }
   #app-porra .rankList .p { color: var(--muted); width: 40px; }
@@ -128,11 +122,42 @@
   #app-porra .step.p1 .block { height: 220px; background: linear-gradient(#e8b64c, #8a6a22); }
   #app-porra .step.p2 .block { height: 160px; background: linear-gradient(#c9ccd6, #6f7280); }
   #app-porra .step.p3 .block { height: 110px; background: linear-gradient(#d08a4e, #7a4a22); }
-  #app-porra .step.hide { visibility: hidden; }
+  #app-porra .step.hide .names, #app-porra .step.hide .pts { visibility: hidden; }
+  #app-porra .step.hide .block { filter: grayscale(.6) brightness(.55); }
+  #app-porra .step.empty { visibility: hidden; }
   #app-porra .step.reveal { animation: slideIn .5s ease; }
   #app-porra .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
   #app-porra .confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; animation: fall linear forwards; }
   @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  #app-porra .wrapped { border-radius: 28px; padding: 44px 48px; min-height: 62vh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; color: #fff; background: var(--g); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  #app-porra .wrapped .kicker { color: rgba(255,255,255,.85); }
+  #app-porra .wrapped .title { font-size: 46px; font-weight: 800; line-height: 1.1; margin: 6px 0; }
+  #app-porra .wrapped .sub { font-size: 22px; color: rgba(255,255,255,.9); max-width: 820px; }
+  #app-porra .wrapped .title.big { font-size: 64px; }
+  #app-porra .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin-top: 18px; background: rgba(0,0,0,.24); border-radius: 18px; padding: 18px 10px; }
+  #app-porra .nums div { display: flex; flex-direction: column; align-items: center; }
+  #app-porra .nums div + div { border-left: 1px solid rgba(255,255,255,.2); }
+  #app-porra .nums b { font-size: 52px; font-weight: 800; line-height: 1; }
+  #app-porra .nums span { font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.8); margin-top: 8px; }
+  #app-porra .tiles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 14px; width: 100%; margin-top: 18px; }
+  #app-porra .tile { background: rgba(0,0,0,.24); border-radius: 18px; padding: 18px 20px; text-align: left; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  #app-porra .tile .tk { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+  #app-porra .tile .tv { font-size: 30px; font-weight: 800; line-height: 1.15; }
+  #app-porra .tile .td { font-size: 15px; color: rgba(255,255,255,.88); }
+  #app-porra .tcov { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+  #app-porra .tcov span { width: 42px; height: 42px; border-radius: 8px; overflow: hidden; position: relative; display: block; }
+  #app-porra .tcov img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #app-porra .tcov .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+  #app-porra .tnames { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  #app-porra .tnames span { background: rgba(255,255,255,.18); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 700; }
+  #app-porra .tlist { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.92); }
+  #app-porra .wItems { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; width: 100%; max-width: 560px; text-align: left; }
+  #app-porra .wItems.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 920px; }
+  #app-porra .hits { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; animation: slideIn .4s ease; }
+  #app-porra .hitChips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; }
+  #app-porra .hchip { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 999px; background: rgba(92,201,138,.14); border: 1px solid rgba(92,201,138,.6); font-size: 18px; font-weight: 600; animation: chipIn .45s var(--d) ease backwards; }
+  #app-porra .hitNone { font-size: 20px; font-weight: 700; padding: 10px 22px; border-radius: 999px; background: rgba(229,103,95,.14); border: 1px solid rgba(229,103,95,.6); }
+  @keyframes chipIn { from { opacity: 0; transform: translateY(10px) scale(.9); } }
   @media (max-width: 720px) {
     #app-porra .import { grid-template-columns: 1fr; }
     #app-porra .cats { grid-template-columns: 1fr; }
@@ -829,7 +854,8 @@ const syncMode = () => {
 };
 
 // --- Scoring ---
-// Every category is worth 1 point; tied players share the position
+// Every category is worth 1 point; tied players share the position and the next score takes
+// the next position (1, 2, 2, 3…), so the podium always has a 3rd place when there are 3 different scores
 const standings = () => {
   const rows = state.participants.map((p) => ({
     name: p.name,
@@ -837,7 +863,8 @@ const standings = () => {
     voted: Object.keys(p.votes).length
   }));
   rows.sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
-  rows.forEach((r, i) => { r.rank = i > 0 && r.points === rows[i - 1].points ? rows[i - 1].rank : i + 1; });
+  let rank = 0;
+  rows.forEach((r, i) => { if (i === 0 || r.points !== rows[i - 1].points) rank += 1; r.rank = rank; });
   return rows;
 };
 
@@ -989,31 +1016,148 @@ $("#clearBtn").addEventListener("click", () => {
 });
 
 // --- Final results presentation ---
-// Slides: intro → each category (nominees, then winner) with GOTY last → stats → ranking → podium
+// Slides: intro → each category (nominees, then winner) with GOTY last → stats → ranking → podium.
+// The running leader is never shown, so the ranking stays a surprise until the end.
 const bigImg = (catId, nom) => {
   const src = PICS[IMG[`${catId}|${nom}`]];
   return src ? `<img src="${src}" alt="">` : placeholder(nom);
 };
 const namesList = (arr) => (arr.length <= 1 ? arr.join("") : `${arr.slice(0, -1).join(", ")} y ${arr[arr.length - 1]}`);
+// Chips with the names of the people who got a category right, revealed one after another
+const hitChips = (names) => (names.length
+  ? `<div class="hits">
+      <div class="hitChips">${names.map((n, i) => `<span class="hchip" style="--d:${150 + i * 110}ms">${esc(n)}</span>`).join("")}</div></div>`
+  : `<div class="hits"><div class="hitNone">Nadie lo acertó</div></div>`);
 const votersOf = (catId, nom) => state.participants.filter((p) => p.votes[catId] === nom).map((p) => p.name);
 
 const buildSlides = () => {
   const order = [...CATS.filter((c) => c.id !== "goty"), ...CATS.filter((c) => c.id === "goty")].filter((c) => state.winners[c.id]);
   const slides = [{ type: "intro" }];
   order.forEach((c, i) => {
-    slides.push({ type: "cat", c, i, n: order.length, reveal: false });
-    slides.push({ type: "cat", c, i, n: order.length, reveal: true, done: order.slice(0, i + 1) });
+    slides.push({ type: "cat", c, i, n: order.length, steps: 2 });
   });
-  slides.push({ type: "stats", order });
+  buildWrapped(order).forEach((w) => slides.push({ type: "wrapped", w }));
   const rows = standings();
   if (rows.some((r) => r.rank > 3)) slides.push({ type: "rest", rows: rows.filter((r) => r.rank > 3) });
   const places = [1, 2, 3].map((p) => rows.filter((r) => r.rank === p));
-  [3, 2, 1].filter((p) => places[p - 1].length).forEach((p) => slides.push({ type: "podium", places, upTo: p }));
+  const revealOrder = [3, 2, 1].filter((p) => places[p - 1].length);
+  slides.push({ type: "podium", places, revealOrder, steps: revealOrder.length + 1 });
   slides.push({ type: "final", winners: places[0] });
   return slides;
 };
 
-const renderSlideHtml = (sl) => {
+// Wrapped-style stats grouped by kind, one slide each; none of them hints at the final ranking
+const buildWrapped = (order) => {
+  const people = state.participants;
+  const total = people.length;
+  const info = order.map((c) => ({ c, win: state.winners[c.id], hitters: votersOf(c.id, state.winners[c.id]) }));
+  const picksOf = (c) => people.map((p) => p.votes[c.id]).filter(Boolean);
+
+  // --- The group ---
+  const cast = people.reduce((a, p) => a + Object.keys(p.votes).length, 0);
+  const hits = info.reduce((a, x) => a + x.hitters.length, 0);
+  const unanimous = total >= 2 ? CATS.filter((c) => { const v = picksOf(c); return v.length === total && v.every((x) => x === v[0]); }).map((c) => ({ c, nom: picksOf(c)[0] })) : [];
+  const divided = CATS.map((c) => ({ c, noms: [...new Set(picksOf(c))] })).reduce((a, b) => (b.noms.length > a.noms.length ? b : a));
+  const group = { cast, hits, pct: cast ? Math.round((hits / cast) * 100) : 0, unanimous, divided };
+
+  // --- The categories ---
+  const easy = info.reduce((a, b) => (b.hitters.length > a.hitters.length ? b : a), info[0]);
+  const hard = info.reduce((a, b) => (b.hitters.length < a.hitters.length ? b : a), info[0]);
+  const cats = { easy, hard: hard !== easy ? hard : null, none: info.filter((x) => !x.hitters.length), solo: info.filter((x) => x.hitters.length === 1) };
+
+  // --- The games (a nominee may appear in several categories) ---
+  const tally = new Map();
+  CATS.forEach((c) => c.n.forEach((nom) => {
+    const t = tally.get(nom) || { nom, catId: c.id, votes: 0, won: [] };
+    t.votes += votersOf(c.id, nom).length;
+    if (state.winners[c.id] === nom) t.won.push(c);
+    tally.set(nom, t);
+  }));
+  const all = [...tally.values()];
+  const favourite = all.reduce((a, b) => (b.votes > a.votes ? b : a));
+  const champion = all.reduce((a, b) => (b.won.length > a.won.length ? b : a));
+  const losers = all.filter((t) => !t.won.length && t.votes);
+  const flop = losers.length ? losers.reduce((a, b) => (b.votes > a.votes ? b : a)) : null;
+  const games = { favourite, champion: champion.won.length ? champion : null, flop };
+
+  // --- The people ---
+  const you = {};
+  if (total >= 2) {
+    const pairs = [];
+    for (let i = 0; i < total; i++) for (let j = i + 1; j < total; j++) {
+      const same = CATS.filter((c) => people[i].votes[c.id] && people[i].votes[c.id] === people[j].votes[c.id]);
+      pairs.push({ a: people[i].name, b: people[j].name, same: same.map((c) => ({ c, nom: people[i].votes[c.id] })) });
+    }
+    you.twins = pairs.reduce((a, b) => (b.same.length > a.same.length ? b : a));
+    if (total >= 3) you.opposites = pairs.reduce((a, b) => (b.same.length < a.same.length ? b : a));
+    const uniq = people.map((p) => ({ name: p.name, picks: CATS.filter((c) => p.votes[c.id] && votersOf(c.id, p.votes[c.id]).length === 1).map((c) => ({ c, nom: p.votes[c.id] })) }));
+    const maxU = Math.max(...uniq.map((u) => u.picks.length));
+    if (maxU > 0) you.original = { people: uniq.filter((u) => u.picks.length === maxU), n: maxU };
+  }
+
+  return [{ kind: "cover" }, { kind: "group", ...group }, { kind: "cats", ...cats }, { kind: "games", ...games }]
+    .concat(total >= 2 ? [{ kind: "you", ...you }] : []);
+};
+
+const WRAP_COLORS = {
+  cover: "linear-gradient(135deg,#6d28d9,#db2777)", group: "linear-gradient(135deg,#0ea5e9,#6366f1)",
+  cats: "linear-gradient(135deg,#16a34a,#0d9488)", games: "linear-gradient(135deg,#ea580c,#e11d48)", you: "linear-gradient(135deg,#9333ea,#2563eb)"
+};
+
+// Tile pieces
+const wrapTile = (k, v, d = "", extra = "") => `<div class="tile"><div class="tk">${k}</div><div class="tv">${v}</div>${d ? `<div class="td">${d}</div>` : ""}${extra}</div>`;
+// Lists are always complete: a truncated list ("+4") tells nothing
+const tCovers = (list) => list.length ? `<div class="tcov">${list.map((x) => `<span title="${esc(x.nom)} · ${esc(x.c.es)}">${bigImg(x.c.id, x.nom)}</span>`).join("")}</div>` : "";
+const tNames = (names) => names.length ? `<div class="tnames">${names.map((n) => `<span>${esc(n)}</span>`).join("")}</div>` : "";
+const tList = (rows) => `<div class="tlist">${rows.map((r) => `<div>${r}</div>`).join("")}</div>`;
+
+const renderWrapped = (w) => {
+  const total = state.participants.length;
+  // Columns follow the number of tiles so rows are always full: 1-3 in one row, 4 as a 2x2 grid
+  const card = (title, list, lead = "") => {
+    const tiles = list.filter(Boolean);
+    const cols = tiles.length === 4 ? 2 : Math.min(tiles.length, 3);
+    return `<div class="slide"><div class="wrapped" style="--g:${WRAP_COLORS[w.kind]}">
+      <div class="kicker">GAME AWARDS Wrapped</div><div class="title">${title}</div>${lead}<div class="tiles" style="--n:${cols}">${tiles.join("")}</div></div></div>`;
+  };
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  switch (w.kind) {
+    case "cover":
+      return `<div class="slide"><div class="wrapped" style="--g:${WRAP_COLORS.cover}"><div class="kicker">Antes del podio</div>
+        <div class="title big">GAME AWARDS<br>Wrapped 2026</div><div class="sub">${total} participantes · 30 categorías</div></div></div>`;
+    case "group":
+      return card("El grupo", [
+        wrapTile("Unanimidad", plural(w.unanimous.length, "categoría", "categorías"), w.unanimous.length ? "votasteis todos lo mismo" : "en ninguna votasteis todos lo mismo", tCovers(w.unanimous)),
+        wrapTile("La más dividida", esc(w.divided.c.es), `${w.divided.noms.length} opciones distintas votadas`, tCovers(w.divided.noms.map((nom) => ({ c: w.divided.c, nom }))))
+      ], `<div class="nums"><div><b>${w.cast}</b><span>votos emitidos</span></div><div><b>${w.hits}</b><span>aciertos</span></div><div><b>${w.pct}%</b><span>de acierto</span></div></div>`);
+    case "cats":
+      return card("Las categorías", [
+        wrapTile("La más fácil", esc(w.easy.c.es), `Ganó ${esc(w.easy.win)}`, tCovers([{ c: w.easy.c, nom: w.easy.win }]) + tNames(w.easy.hitters)),
+        w.hard ? wrapTile("La gran sorpresa", esc(w.hard.c.es), `Ganó ${esc(w.hard.win)}`, tCovers([{ c: w.hard.c, nom: w.hard.win }]) + (w.hard.hitters.length ? tNames(w.hard.hitters) : `<div class="td">Nadie lo acertó</div>`)) : "",
+        wrapTile("Nadie la vio venir", plural(w.none.length, "categoría", "categorías"), w.none.length ? "sin un solo acertante" : "todas tuvieron algún acertante",
+          w.none.length ? tList(w.none.map((x) => `${esc(x.c.es)} · <b>${esc(x.win)}</b>`)) : ""),
+        wrapTile("Acierto en solitario", plural(w.solo.length, "categoría", "categorías"), w.solo.length ? "que solo acertó una persona" : "ninguna la acertó una sola persona",
+          w.solo.length ? tList(w.solo.map((x) => `<b>${esc(x.hitters[0])}</b> · ${esc(x.c.es)} · ${esc(x.win)}`)) : "")
+      ]);
+    case "games":
+      return card("Los juegos", [
+        wrapTile("El favorito del grupo", esc(w.favourite.nom), `${plural(w.favourite.votes, "voto", "votos")} en total`, tCovers([{ c: catById[w.favourite.catId], nom: w.favourite.nom }])),
+        w.champion ? wrapTile("El gran triunfador", esc(w.champion.nom), `ganó ${plural(w.champion.won.length, "premio", "premios")}`,
+          tCovers([{ c: catById[w.champion.catId], nom: w.champion.nom }]) + tList(w.champion.won.map((c) => esc(c.es)))) : "",
+        w.flop ? wrapTile("La gran decepción", esc(w.flop.nom), `${plural(w.flop.votes, "voto", "votos")} y ningún premio`, tCovers([{ c: catById[w.flop.catId], nom: w.flop.nom }])) : ""
+      ]);
+    case "you":
+      return card("Vosotros", [
+        w.twins ? wrapTile("Almas gemelas", `${esc(w.twins.a)} y ${esc(w.twins.b)}`, `votaron igual en ${plural(w.twins.same.length, "categoría", "categorías")}`, tCovers(w.twins.same)) : "",
+        w.opposites ? wrapTile("Polos opuestos", `${esc(w.opposites.a)} y ${esc(w.opposites.b)}`, w.opposites.same.length ? `solo coincidieron en ${plural(w.opposites.same.length, "categoría", "categorías")}` : "no coincidieron en ninguna categoría", tCovers(w.opposites.same)) : "",
+        w.original ? wrapTile(w.original.people.length > 1 ? "Los más originales" : "El más original", esc(namesList(w.original.people.map((p) => p.name))), `${plural(w.original.n, "vez eligió", "veces eligió")} algo que nadie más votó`, tCovers(w.original.people.flatMap((p) => p.picks))) : ""
+      ]);
+    default:
+      return "";
+  }
+};
+
+const renderSlideHtml = (sl, step = 0) => {
   const total = state.participants.length;
   if (sl.type === "intro") {
     return `<div class="slide"><div class="kicker">The Game Awards 2026</div><h1>Resultados de la porra</h1>
@@ -1026,52 +1170,37 @@ const renderSlideHtml = (sl) => {
     const cols = Math.min(c.n.length, 6);
     const cards = c.n.map((n) => {
       const v = votersOf(c.id, n).length;
-      const cls = sl.reveal ? (n === win ? "win" : "lose") : "";
+      const cls = step ? (n === win ? "win" : "lose") : "";
       return `<div class="sNom ${cls}"><div class="sImg">${bigImg(c.id, n)}</div><div class="sName">${esc(n)}</div><div class="sVotes">${v} ${v === 1 ? "voto" : "votos"}</div></div>`;
     }).join("");
     let foot = "";
-    if (sl.reveal) {
+    if (step) {
       const hit = votersOf(c.id, win);
-      const ids = new Set(sl.done.map((d) => d.id));
-      const pts = state.participants.map((p) => ({ name: p.name, pts: Object.entries(state.winners).filter(([id, w]) => ids.has(id) && p.votes[id] === w).length }));
-      const best = Math.max(0, ...pts.map((p) => p.pts));
-      const leaders = pts.filter((p) => p.pts === best).map((p) => esc(p.name));
-      foot = `<div class="sFoot">
-        <span class="pill ${hit.length ? "ok" : ""}">${hit.length ? `Acertaron <b>${hit.length}</b> de ${total}: ${esc(namesList(hit))}` : "Nadie lo acertó 😅"}</span>
-        ${best ? `<span class="pill">${leaders.length > 1 ? "Van en cabeza" : "Va en cabeza"}: <b>${namesList(leaders)}</b> (${best} ${best === 1 ? "punto" : "puntos"})</span>` : ""}
-      </div>`;
+      foot = hitChips(hit);
     }
     return `<div class="slide"><div class="kicker">${c.id === "goty" ? "La gran categoría" : `Categoría ${sl.i + 1} de ${sl.n}`}</div>
       <h2>${esc(c.es)}</h2><p class="lead">${esc(c.en)}</p>
       <div class="sNoms" style="--cols:${cols}">${cards}</div>${foot}</div>`;
   }
-  if (sl.type === "stats") {
-    const info = sl.order.map((c) => ({ c, hits: votersOf(c.id, state.winners[c.id]).length }));
-    const easy = info.reduce((a, b) => (b.hits > a.hits ? b : a), info[0]);
-    const hard = info.reduce((a, b) => (b.hits < a.hits ? b : a), info[0]);
-    const none = info.filter((x) => x.hits === 0).length;
-    return `<div class="slide"><div class="kicker">Antes del podio</div><h2>Curiosidades de la porra</h2>
-      <div class="stats">
-        <div class="stat"><div class="k">La más fácil</div><div class="v">${esc(easy.c.es)}</div><div class="d">${esc(state.winners[easy.c.id])} · acertaron ${easy.hits} de ${total}</div></div>
-        <div class="stat"><div class="k">La gran sorpresa</div><div class="v">${esc(hard.c.es)}</div><div class="d">${esc(state.winners[hard.c.id])} · ${hard.hits ? `solo ${hard.hits} lo ${hard.hits === 1 ? "acertó" : "acertaron"}` : "no lo acertó nadie"}</div></div>
-        <div class="stat"><div class="k">Sin acertantes</div><div class="v">${none} ${none === 1 ? "categoría" : "categorías"}</div><div class="d">${none ? "en las que nadie dio una" : "todas tuvieron al menos un acertante"}</div></div>
-      </div></div>`;
-  }
+  if (sl.type === "wrapped") return renderWrapped(sl.w);
   if (sl.type === "rest") {
     return `<div class="slide"><div class="kicker">Clasificación final</div><h2>Del ${sl.rows[0].rank}º en adelante</h2>
       <div class="rankList">${sl.rows.map((r) => `<div><span class="p">${r.rank}º</span><span class="n">${esc(r.name)}</span><span class="pts">${r.points} pts</span></div>`).join("")}</div></div>`;
   }
   if (sl.type === "podium") {
-    const step = (p, medal) => {
+    const shown = sl.revealOrder.slice(0, step);
+    const block = (p, medal) => {
       const people = sl.places[p - 1];
-      const hidden = p < sl.upTo || !people.length;
-      return `<div class="step p${p} ${hidden ? "hide" : ""} ${p === sl.upTo ? "reveal" : ""}">
+      const cls = !people.length ? "empty" : !shown.includes(p) ? "hide" : p === shown[shown.length - 1] ? "reveal" : "";
+      return `<div class="step p${p} ${cls}">
         <div class="names">${people.map((r) => esc(r.name)).join(" · ")}</div>
         <div class="pts">${people.length ? `${people[0].points} puntos` : ""}</div>
         <div class="block">${medal}</div></div>`;
     };
-    return `<div class="slide"><div class="kicker">El podio</div><h2>${sl.upTo === 1 ? "¡Y el ganador de la porra es…!" : `${sl.upTo}º puesto`}</h2>
-      <div class="podium">${step(2, "🥈")}${step(1, "🥇")}${step(3, "🥉")}</div></div>`;
+    const next = sl.revealOrder[step];
+    const title = next === 1 || shown.includes(1) ? "¡Y el ganador de la porra es…!" : next ? `${next}º puesto…` : "El podio";
+    return `<div class="slide"><div class="kicker">El podio</div><h2>${title}</h2>
+      <div class="podium">${block(2, "🥈")}${block(1, "🥇")}${block(3, "🥉")}</div></div>`;
   }
   const w = sl.winners;
   return `<div class="slide"><div class="kicker">Porra GAME AWARDS 2026</div>
@@ -1082,6 +1211,7 @@ const renderSlideHtml = (sl) => {
 
 let slides = [];
 let slideIdx = 0;
+let slideStep = 0; // reveal step inside the current slide (category winner, podium places)
 const confetti = () => {
   const box = document.createElement("div");
   box.className = "confetti";
@@ -1090,23 +1220,33 @@ const confetti = () => {
   $("#show").appendChild(box);
   setTimeout(() => box.remove(), 6500);
 };
-const renderSlide = () => {
+const renderSlide = (fresh = true) => {
   const sl = slides[slideIdx];
-  $("#showStage").innerHTML = renderSlideHtml(sl);
+  $("#showStage").innerHTML = renderSlideHtml(sl, slideStep);
+  if (!fresh) $("#showStage .slide").classList.add("static");
   $("#showStage").scrollTop = 0;
   $("#showProg").style.width = `${((slideIdx + 1) / slides.length) * 100}%`;
   $("#showCount").textContent = `${slideIdx + 1} / ${slides.length}`;
   $("#showPrev").disabled = slideIdx === 0;
-  $("#showNext").disabled = slideIdx === slides.length - 1;
-  if ((sl.type === "podium" && sl.upTo === 1) || sl.type === "final") confetti();
+  $("#showNext").disabled = slideIdx === slides.length - 1 && slideStep >= (sl.steps || 1) - 1;
+  const firstRevealed = sl.type === "podium" && sl.revealOrder[slideStep - 1] === 1;
+  if ((firstRevealed && !fresh) || (sl.type === "final" && fresh)) confetti();
 };
 const goSlide = (d) => {
+  const steps = slides[slideIdx].steps || 1;
+  if (d > 0 && slideStep < steps - 1) { slideStep += 1; renderSlide(false); return; }
+  if (d < 0 && slideStep > 0) { slideStep -= 1; renderSlide(false); return; }
   const n = Math.max(0, Math.min(slides.length - 1, slideIdx + d));
-  if (n !== slideIdx) { slideIdx = n; renderSlide(); }
+  if (n === slideIdx) return;
+  slideIdx = n;
+  // Going back lands on the fully revealed state of the previous slide
+  slideStep = d < 0 ? (slides[n].steps || 1) - 1 : 0;
+  renderSlide(true);
 };
 const openShow = () => {
   slides = buildSlides();
   slideIdx = 0;
+  slideStep = 0;
   $("#show").hidden = false;
   document.documentElement.style.overflow = "hidden";
   renderSlide();
