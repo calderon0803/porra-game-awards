@@ -1,3 +1,35 @@
 {
-  "winners": {}
+  "final": true,
+  "winners": {
+    "goty": "Grand Theft Auto VI",
+    "direction": "Grand Theft Auto VI",
+    "narrative": "Grand Theft Auto VI",
+    "art": "The Legend of Zelda: Ocarina of Time",
+    "music": "Grand Theft Auto VI",
+    "audio": "Grand Theft Auto VI",
+    "performance": "Manni L. Perez – Grand Theft Auto VI",
+    "accessibility": "Marvel's Wolverine",
+    "impact": "Big Walk",
+    "ongoing": "The Witcher 3: Wild Hunt",
+    "community": "Crimson Desert",
+    "indie": "Mina the Hollower",
+    "debut": "Orbitals",
+    "mobile": "Where Winds Meet",
+    "vr": "Little Nightmares VR: Altered Echoes",
+    "action": "Phantom Blade Zero",
+    "actionadv": "Grand Theft Auto VI",
+    "rpg": "The Blood of Dawnwalker",
+    "fighting": "Marvel Tōkon: Fighting Souls",
+    "family": "Pokémon Pokopia",
+    "strategy": "Pokémon Pokopia",
+    "sports": "Star Wars: Galactic Racer",
+    "multiplayer": "Big Walk",
+    "adaptation": "Resident Evil",
+    "usercreation": "A Dream of Silence: Revamped (Baldur's Gate 3)",
+    "creator": "IShowSpeed",
+    "esathlete": "Yatoro (Team Spirit)",
+    "esgame": "League of Legends",
+    "esteam": "Team Vitality (Counter-Strike 2)",
+    "anticipated": "The Witcher IV"
+  }
 }
